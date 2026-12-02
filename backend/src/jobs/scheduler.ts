@@ -18,10 +18,14 @@ const registerMonitorScheduler = async (monitorId: string, interval: number) => 
 
 const removeMonitorScheduler = async (monitorId: string) => {
     await monitorQueue.removeJobScheduler(`monitor:${monitorId}`);
-    const jobs = await monitorQueue.getJobs(["delayed", "waiting"]);
+    const jobs = await monitorQueue.getJobs(["delayed", "waiting", "prioritized"]);
     for (const job of jobs) {
         if (job.data?.monitorId === monitorId) {
-            await job.remove();
+            try {
+                await job.remove();
+            } catch {
+                // Job may have transitioned to active/completed concurrently
+            }
         }
     }
 };

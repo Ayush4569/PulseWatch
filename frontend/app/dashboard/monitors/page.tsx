@@ -72,7 +72,7 @@ export default function MonitorsPage() {
               <span>All Monitors</span>
             </h1>
 
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               Manage and view real-time status of all configured endpoints.
             </p>
           </div>
@@ -82,11 +82,11 @@ export default function MonitorsPage() {
               type="button"
               onClick={() => void refetch()}
               disabled={isFetching}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition hover:bg-accent disabled:opacity-50 active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50 active:scale-95"
               title="Refresh monitors"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-muted-foreground ${
+                className={`h-4 w-4 text-muted-foreground ${
                   isFetching ? "animate-spin" : ""
                 }`}
               />
@@ -96,7 +96,7 @@ export default function MonitorsPage() {
             <button
               type="button"
               onClick={handleOpenCreateModal}
-              className="flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-sm active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-sm active:scale-95"
             >
               <Plus className="h-4 w-4" />
               <span>New Monitor</span>

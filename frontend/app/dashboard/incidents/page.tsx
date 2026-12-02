@@ -85,11 +85,11 @@ export default function IncidentsPage() {
             <button
               onClick={() => void handleRefresh()}
               disabled={isFetching}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition hover:bg-accent disabled:opacity-50 shadow-sm"
+              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50 shadow-sm"
               title="Refresh incidents"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-muted-foreground ${
+                className={`h-4 w-4 text-muted-foreground ${
                   isFetching ? "animate-spin text-emerald-500" : ""
                 }`}
               />
@@ -102,26 +102,26 @@ export default function IncidentsPage() {
                 onClick={() => {
                   setActiveTab("ACTIVE");
                 }}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition ${
                   activeTab === "ACTIVE"
                     ? "bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <AlertTriangle className="h-3.5 w-3.5" />
+                <AlertTriangle className="h-4 w-4" />
                 <span>Active ({activeCount})</span>
               </button>
               <button
                 onClick={() => {
                   setActiveTab("RESOLVED");
                 }}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition ${
                   activeTab === "RESOLVED"
                     ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <CheckCircle2 className="h-3.5 w-3.5" />
+                <CheckCircle2 className="h-4 w-4" />
                 <span>Resolved ({resolvedCount})</span>
               </button>
             </div>
@@ -142,9 +142,9 @@ export default function IncidentsPage() {
             </p>
             <button
               onClick={() => void handleRefresh()}
-              className="inline-flex items-center gap-2 rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/20 transition"
+              className="inline-flex items-center gap-2 rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-2 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/20 transition"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-4 w-4" />
               Try again
             </button>
           </div>
@@ -153,20 +153,20 @@ export default function IncidentsPage() {
             {isCurrentActive ? (
               <>
                 <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500" />
-                <h3 className="text-base font-semibold text-foreground">
+                <h3 className="text-lg font-semibold text-foreground">
                   No Active Incidents
                 </h3>
-                <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                <p className="text-sm text-muted-foreground max-w-sm mx-auto">
                   All endpoints are operating normally. When a monitor experiences 3 consecutive failures, an active incident will trigger here.
                 </p>
               </>
             ) : (
               <>
                 <Clock className="mx-auto h-10 w-10 text-muted-foreground/60" />
-                <h3 className="text-base font-semibold text-foreground">
+                <h3 className="text-lg font-semibold text-foreground">
                   No Resolved Incidents
                 </h3>
-                <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                <p className="text-sm text-muted-foreground max-w-sm mx-auto">
                   Past incident recoveries will be archived and viewable here.
                 </p>
               </>
@@ -206,12 +206,12 @@ export default function IncidentsPage() {
                         </span>
 
                         {incident.monitorUrl && (
-                          <span className="font-mono text-xs font-medium text-foreground">
+                          <span className="font-mono text-sm font-medium text-foreground">
                             {incident.monitorUrl}
                           </span>
                         )}
 
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           (ID: <code className="font-mono text-foreground/80">{incident.monitorId.slice(0, 8)}</code>)
                         </span>
                       </div>
@@ -220,7 +220,7 @@ export default function IncidentsPage() {
                         {incident.failureReason}
                       </h3>
 
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         Started {formatTimeAgo(incident.startedAt)}
                         {incident.resolvedAt &&
                           ` · Resolved ${formatTimeAgo(incident.resolvedAt)}`}
@@ -229,10 +229,10 @@ export default function IncidentsPage() {
 
                     <Link
                       href={`/dashboard/monitors/${incident.monitorId}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition shrink-0"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition shrink-0"
                     >
                       <span>View Monitor</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export default function IncidentsPage() {
             {/* Pagination Controls */}
             {pagination && pagination.totalPages > 1 && (
               <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Showing {(currentPage - 1) * PAGE_SIZE + 1} -{" "}
                   {Math.min(currentPage * PAGE_SIZE, pagination.total)} of{" "}
                   {pagination.total} incidents
@@ -252,13 +252,13 @@ export default function IncidentsPage() {
                   <button
                     disabled={currentPage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed shadow-xs"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed shadow-xs"
                   >
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-4 w-4" />
                     Previous
                   </button>
 
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     {currentPage} / {pagination.totalPages}
                   </span>
 

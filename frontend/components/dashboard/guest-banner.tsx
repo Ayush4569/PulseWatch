@@ -25,14 +25,14 @@ export function GuestBanner({ monitorCount }: GuestBannerProps) {
           </div>
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold tracking-wide uppercase text-amber-600 dark:text-amber-400">
+              <span className="text-sm font-bold tracking-wide uppercase text-amber-600 dark:text-amber-400">
                 Guest Mode
               </span>
-              <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300 border border-amber-500/20">
+              <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-500/20">
                 {monitorCount}/1 Monitor Used
               </span>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               You are using a temporary guest session. Your live checks and latency data will be lost when your browser clears cookies. Create a free account to keep your monitors permanently.
             </p>
           </div>
@@ -41,10 +41,10 @@ export function GuestBanner({ monitorCount }: GuestBannerProps) {
         <div className="flex items-center gap-2 shrink-0 sm:self-center w-full sm:w-auto">
           <Link
             href="/register"
-            className="group inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-white dark:text-neutral-950 shadow-sm transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95 w-full sm:w-auto"
+            className="group inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 shadow-sm transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95 w-full sm:w-auto"
           >
             <span>Save Monitor & Sign Up</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

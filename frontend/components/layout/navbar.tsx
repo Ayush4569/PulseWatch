@@ -90,7 +90,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-150 ${
+                    className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 ${
                       isActive
                         ? "bg-accent text-foreground font-semibold shadow-xs"
                         : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
@@ -114,8 +114,8 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
           <div className="flex items-center gap-2.5">
             {/* Guest Mode Indicator Badge */}
             {user?.isGuest && (
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                <Sparkles className="h-3 w-3" />
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                <Sparkles className="h-3.5 w-3.5" />
                 <span>Guest (1 Monitor)</span>
               </span>
             )}
@@ -124,17 +124,17 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {user?.isGuest && (
               <Link
                 href="/register"
-                className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white dark:text-neutral-950 shadow-sm transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
+                className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3 py-1.5 text-sm font-semibold text-white dark:text-neutral-950 shadow-sm transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
               >
                 <span>Sign Up Free</span>
-                <ArrowRight className="h-3 w-3" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
 
             {/* WebSocket Status Indicator */}
             {socketStatus === "connected" && (
               <div
-                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
                 title="WebSocket Connected: Real-time updates active"
               >
                 <span className="relative flex h-2 w-2">
@@ -147,7 +147,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
             {socketStatus === "connecting" && (
               <div
-                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium border bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
                 title="Connecting to WebSocket server..."
               >
                 <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
@@ -157,7 +157,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
             {socketStatus === "disconnected" && (
               <div
-                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium border bg-muted text-muted-foreground border-border"
+                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-muted text-muted-foreground border-border"
                 title="WebSocket Disconnected"
               >
                 <span className="h-2 w-2 rounded-full bg-muted-foreground" />
@@ -174,9 +174,9 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {onOpenCreateModal && (
               <button
                 onClick={onOpenCreateModal}
-                className="hidden sm:flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-xs transition hover:bg-accent active:scale-95"
+                className="hidden sm:flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold text-foreground shadow-xs transition hover:bg-accent active:scale-95"
               >
-                <Plus className="h-3.5 w-3.5 text-emerald-500" />
+                <Plus className="h-4 w-4 text-emerald-500" />
                 <span>New Monitor</span>
               </button>
             )}
@@ -185,18 +185,18 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             <div className="relative hidden md:block">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-accent transition"
+                className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition"
               >
                 <UserIcon className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
                 <span className="max-w-[100px] truncate">
                   {user?.username}
                 </span>
-                <ChevronDown className="h-3 w-3 text-muted-foreground ml-0.5" />
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground ml-0.5" />
               </button>
 
               {userMenuOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-52 rounded-xl border border-border bg-popover p-1.5 shadow-xl text-xs z-50 animate-in fade-in zoom-in-95"
+                  className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-popover p-1.5 shadow-xl text-sm z-50 animate-in fade-in zoom-in-95"
                   onMouseLeave={() => setUserMenuOpen(false)}
                 >
                   <div className="px-3 py-2 border-b border-border/80">
@@ -205,12 +205,12 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                         {user?.username}
                       </p>
                       {user?.isGuest && (
-                        <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-600 dark:text-amber-400 uppercase">
+                        <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase">
                           Guest
                         </span>
                       )}
                     </div>
-                    <p className="text-muted-foreground text-[11px] truncate mt-0.5">
+                    <p className="text-muted-foreground text-xs truncate mt-0.5">
                       {user?.isGuest ? "Temporary guest mode" : user?.email}
                     </p>
                   </div>
@@ -220,10 +220,10 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                       <Link
                         href="/register"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center justify-between gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition"
+                        className="flex w-full items-center justify-between gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition"
                       >
                         <span>Upgrade to Free Account</span>
-                        <ArrowRight className="h-3 w-3" />
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   )}
@@ -296,28 +296,28 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
               {/* Guest Notification in Mobile Sidebar */}
               {user?.isGuest && (
                 <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <div className="flex items-center gap-2 text-sm font-bold text-amber-600 dark:text-amber-400">
+                    <Sparkles className="h-4 w-4" />
                     <span>Guest Mode (1 Monitor)</span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     Create a permanent account to unlock unlimited monitors and keep this endpoint.
                   </p>
                   <Link
                     href="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 py-1.5 text-xs font-bold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-xs"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 py-2 text-sm font-bold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-xs"
                   >
                     <span>Sign Up Free</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               )}
 
               {/* Status Badge inside Sidebar */}
               <div className="flex items-center justify-between rounded-xl bg-muted/40 border border-border/60 p-3">
-                <span className="text-xs text-muted-foreground font-medium">WebSocket Status</span>
-                <div className="flex items-center gap-1.5 text-xs font-semibold">
+                <span className="text-sm text-muted-foreground font-medium">WebSocket Status</span>
+                <div className="flex items-center gap-1.5 text-sm font-semibold">
                   <span
                     className={`h-2 w-2 rounded-full ${
                       socketStatus === "connected"
@@ -347,7 +347,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
               {/* Navigation Items */}
               <nav className="space-y-1.5">
-                <p className="px-3 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+                <p className="px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                   Menu
                 </p>
                 {navItems.map((item) => {
@@ -376,12 +376,12 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
               {/* Quick Action Button */}
               {onOpenCreateModal && (
                 <div className="pt-2">
-                  <button
+                    <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       onOpenCreateModal();
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-bold text-neutral-950 shadow-sm hover:bg-emerald-400 transition active:scale-95"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-neutral-950 shadow-sm hover:bg-emerald-400 transition active:scale-95"
                   >
                     <Plus className="h-4 w-4" />
                     <span>Create New Monitor</span>
@@ -393,7 +393,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {/* Bottom: Profile & Theme Toggle & Logout */}
             <div className="border-t border-border pt-4 space-y-4">
               <div className="flex items-center justify-between px-1">
-                <span className="text-xs text-muted-foreground font-medium">Appearance</span>
+                <span className="text-sm text-muted-foreground font-medium">Appearance</span>
                 <ThemeToggle />
               </div>
 
@@ -403,10 +403,10 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                     <UserIcon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-foreground truncate">
+                    <p className="text-sm font-bold text-foreground truncate">
                       {user?.username}
                     </p>
-                    <p className="text-[11px] text-muted-foreground truncate">
+                    <p className="text-xs text-muted-foreground truncate">
                       {user?.isGuest ? "Temporary guest mode" : user?.email}
                     </p>
                   </div>
@@ -414,7 +414,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/20 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 py-2 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/20 transition"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>Sign Out</span>

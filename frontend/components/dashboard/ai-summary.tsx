@@ -46,15 +46,15 @@ export function AiDashboardSummary() {
     return (
       <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
             <Info className="h-4 w-4 text-muted-foreground" />
             <span>AI telemetry summary unavailable temporarily.</span>
           </div>
           <button
             onClick={() => void refetch()}
-            className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent transition"
+            className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition"
           >
-            <RefreshCw className="h-3 w-3" />
+            <RefreshCw className="h-3.5 w-3.5" />
             <span>Retry</span>
           </button>
         </div>
@@ -113,11 +113,11 @@ export function AiDashboardSummary() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-foreground tracking-tight">
+              <h2 className="text-base font-bold text-foreground tracking-tight">
                 AI Telemetry Intelligence
               </h2>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Automated synthesis across active endpoints, latency, and incident reports.
             </p>
           </div>
@@ -151,7 +151,7 @@ export function AiDashboardSummary() {
             type="button"
             onClick={() => void refetch()}
             disabled={isFetching}
-            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground transition hover:bg-accent disabled:opacity-50 active:scale-95"
+            className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50 active:scale-95"
             title="Re-run AI telemetry analysis"
           >
             <RefreshCw
@@ -168,10 +168,10 @@ export function AiDashboardSummary() {
 
       {/* Main Analysis Body */}
       <div className="mt-4 space-y-3">
-        <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug tracking-tight">
+        <h3 className="text-lg sm:text-xl font-bold text-foreground leading-snug tracking-tight">
           {headline}
         </h3>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+        <p className="text-sm text-muted-foreground leading-relaxed">
           {summary}
         </p>
       </div>
@@ -179,16 +179,16 @@ export function AiDashboardSummary() {
       {/* Key Findings Grid */}
       {keyFindings && keyFindings.length > 0 && (
         <div className="mt-5 space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Key Telemetry Findings
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {keyFindings.map((finding, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2.5 rounded-xl border border-border/60 bg-muted/30 p-2.5 text-xs text-foreground transition hover:border-border"
+                className="flex items-start gap-2.5 rounded-xl border border-border/60 bg-muted/30 p-3 text-sm text-foreground transition hover:border-border"
               >
-                <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+                <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
                   <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </div>
                 <span className="leading-snug">{finding}</span>
@@ -200,16 +200,16 @@ export function AiDashboardSummary() {
 
       {/* Recommendations Box */}
       {recommendations && recommendations.length > 0 && (
-        <div className="mt-5 rounded-xl border border-border/80 bg-accent/40 p-3.5">
+        <div className="mt-5 rounded-xl border border-border/80 bg-accent/40 p-4">
           <div className="flex items-start gap-2.5">
             <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-500 dark:text-amber-400">
               <Lightbulb className="h-3.5 w-3.5" />
             </div>
-            <div className="space-y-1">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-foreground">
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-wide text-foreground">
                 Actionable Recommendations
               </p>
-              <ul className="space-y-1 text-xs text-muted-foreground">
+              <ul className="space-y-1 text-sm text-muted-foreground">
                 {recommendations.map((rec, idx) => (
                   <li key={idx} className="leading-relaxed">
                     • {rec}

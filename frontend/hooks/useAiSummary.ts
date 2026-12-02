@@ -19,6 +19,7 @@ export const useAiSummary = () => {
     queryKey: ["ai-dashboard-summary"],
     queryFn: fetchAiSummary,
     refetchOnWindowFocus: false,
-    staleTime: 60 * 1000, // 1 minute fresh cache
+    staleTime: 5 * 60 * 1000, // 5 minutes fresh cache
+    retry: false,
   });
 };

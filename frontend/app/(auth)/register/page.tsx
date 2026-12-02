@@ -89,9 +89,9 @@ function RegisterForm() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition group"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition group"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             <span>Back to home</span>
           </Link>
         </div>
@@ -109,10 +109,10 @@ function RegisterForm() {
             </span>
           </Link>
 
-          <h1 className="mt-3 text-xl font-bold text-foreground">
+          <h1 className="mt-3 text-2xl font-bold text-foreground">
             {user?.isGuest ? "Save Your Guest Monitor" : "Create your account"}
           </h1>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             {user?.isGuest
               ? "Upgrade to a permanent free account to keep your active monitor"
               : "Start monitoring your endpoints in real time"}
@@ -120,7 +120,7 @@ function RegisterForm() {
         </header>
 
         {user?.isGuest && (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-foreground flex items-center gap-2.5">
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-sm text-foreground flex items-center gap-2.5">
             <Sparkles className="h-4 w-4 text-emerald-500 shrink-0" />
             <span className="leading-relaxed">
               Your existing guest monitor and check history will automatically be linked to this account!
@@ -132,7 +132,7 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="username"
-              className="mb-1 block text-xs font-semibold text-foreground/80"
+              className="mb-1.5 block text-sm font-semibold text-foreground/80"
             >
               Username
             </label>
@@ -158,7 +158,7 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-xs font-semibold text-foreground/80"
+              className="mb-1.5 block text-sm font-semibold text-foreground/80"
             >
               Email address
             </label>
@@ -182,7 +182,7 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="password"
-              className="mb-1 block text-xs font-semibold text-foreground/80"
+              className="mb-1.5 block text-sm font-semibold text-foreground/80"
             >
               Password
             </label>
@@ -207,7 +207,7 @@ function RegisterForm() {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="mb-1 block text-xs font-semibold text-foreground/80"
+              className="mb-1.5 block text-sm font-semibold text-foreground/80"
             >
               Confirm password
             </label>

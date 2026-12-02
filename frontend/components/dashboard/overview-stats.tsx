@@ -64,7 +64,7 @@ export function OverviewStats({
             className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:border-border/80"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground">
+              <span className="text-sm font-medium text-muted-foreground">
                 {stat.title}
               </span>
               <div
@@ -77,7 +77,7 @@ export function OverviewStats({
               <span className="text-2xl font-bold tracking-tight text-foreground">
                 {stat.value}
               </span>
-              <p className="mt-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {stat.description}
               </p>
             </div>

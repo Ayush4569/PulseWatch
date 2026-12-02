@@ -271,7 +271,7 @@ export default function MonitorDetailPage({
               </div>
             </div>
 
-            <p className="mt-1 font-mono text-xs text-muted-foreground">
+            <p className="mt-1 font-mono text-sm text-muted-foreground">
               {analytics.url}
             </p>
           </div>
@@ -282,18 +282,18 @@ export default function MonitorDetailPage({
             <button
               onClick={handleToggle}
               disabled={toggleMutation.isPending}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-medium transition disabled:opacity-50 shadow-xs active:scale-95 ${
+              className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition disabled:opacity-50 shadow-xs active:scale-95 ${
                 isPaused
                   ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20"
                   : "border-border bg-card text-foreground hover:bg-accent"
               }`}
             >
               {toggleMutation.isPending ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : isPaused ? (
-                <Play className="h-3.5 w-3.5 text-emerald-500" />
+                <Play className="h-4 w-4 text-emerald-500" />
               ) : (
-                <Pause className="h-3.5 w-3.5 text-muted-foreground" />
+                <Pause className="h-4 w-4 text-muted-foreground" />
               )}
               <span>{isPaused ? "Resume Monitoring" : "Pause Monitoring"}</span>
             </button>
@@ -301,19 +301,19 @@ export default function MonitorDetailPage({
             {/* Delete Button */}
             <button
               onClick={() => setShowDeleteModal(true)}
-              className="flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/20 transition shadow-xs active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-500/20 transition shadow-xs active:scale-95"
               title="Delete monitor"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4" />
               <span>Delete</span>
             </button>
 
             {/* Refresh Button */}
             <button
               onClick={() => void refreshAll()}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-medium text-foreground hover:bg-accent transition shadow-xs active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent transition shadow-xs active:scale-95"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-4 w-4" />
               <span>Refresh Metrics</span>
             </button>
           </div>
@@ -323,10 +323,10 @@ export default function MonitorDetailPage({
         {showDeleteModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in">
             <div className="w-full max-w-sm rounded-xl border border-border bg-card p-6 shadow-2xl space-y-4">
-              <h3 className="text-base font-bold text-foreground">
+              <h3 className="text-lg font-bold text-foreground">
                 Delete Monitor?
               </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 Are you sure you want to delete this monitor for{" "}
                 <span className="font-semibold text-foreground">{analytics.url}</span>?
                 All check history and related incident logs will be permanently removed.
@@ -336,7 +336,7 @@ export default function MonitorDetailPage({
                   type="button"
                   disabled={deleteMutation.isPending}
                   onClick={() => setShowDeleteModal(false)}
-                  className="rounded-lg border border-border px-4 py-2 text-xs font-medium text-foreground hover:bg-accent transition"
+                  className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent transition"
                 >
                   Cancel
                 </button>
@@ -344,7 +344,7 @@ export default function MonitorDetailPage({
                   type="button"
                   disabled={deleteMutation.isPending}
                   onClick={handleDelete}
-                  className="flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-500 transition disabled:opacity-50 shadow-sm"
+                  className="flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 transition disabled:opacity-50 shadow-sm"
                 >
                   {deleteMutation.isPending && (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -409,10 +409,10 @@ export default function MonitorDetailPage({
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-foreground">
+              <h2 className="text-base font-bold text-foreground">
                 Response Time History
               </h2>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Individual health-check latency over time
               </p>
             </div>
@@ -421,7 +421,7 @@ export default function MonitorDetailPage({
               <select
                 value={range}
                 onChange={(e) => setRange(e.target.value as Duration)}
-                className="appearance-none rounded-lg border border-border bg-card pl-3 pr-8 py-1.5 text-xs font-medium text-foreground outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 shadow-xs cursor-pointer transition"
+                className="appearance-none rounded-lg border border-border bg-card pl-3.5 pr-9 py-2 text-sm font-medium text-foreground outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 shadow-xs cursor-pointer transition"
               >
                 {ranges.map((item) => (
                   <option key={item.value} value={item.value}>
@@ -461,16 +461,16 @@ export default function MonitorDetailPage({
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-emerald-500" />
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
                   Recent Check Log
                 </h3>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Individual health-check executions updated in real time
                 </p>
               </div>
             </div>
 
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               {pagination?.total ?? 0} total records
             </span>
           </div>
@@ -492,9 +492,9 @@ export default function MonitorDetailPage({
           ) : (
             <>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[550px] text-left text-xs">
+                <table className="w-full min-w-[550px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-border bg-muted/40 text-muted-foreground">
+                    <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wider text-muted-foreground">
                       <th className="px-5 py-3 font-semibold">Status</th>
                       <th className="px-5 py-3 font-semibold">HTTP Code</th>
                       <th className="px-5 py-3 font-semibold">Latency</th>
@@ -529,7 +529,7 @@ export default function MonitorDetailPage({
 
                           {check.errorMessage && (
                             <p
-                              className="mt-1 max-w-[220px] truncate text-[10px] text-red-500"
+                              className="mt-1 max-w-[220px] truncate text-xs text-red-500"
                               title={check.errorMessage}
                             >
                               {check.errorMessage}
@@ -549,7 +549,7 @@ export default function MonitorDetailPage({
                           <div>
                             {new Date(check.checkedAt).toLocaleString()}
                           </div>
-                          <span className="text-[10px] text-muted-foreground/70">
+                          <span className="text-xs text-muted-foreground/70">
                             {formatTimeAgo(check.checkedAt)}
                           </span>
                         </td>
@@ -561,7 +561,7 @@ export default function MonitorDetailPage({
 
               {/* Pagination */}
               <div className="flex flex-col gap-3 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Showing{" "}
                   {(page - 1) * PAGE_SIZE + 1}
                   {" - "}
@@ -574,13 +574,13 @@ export default function MonitorDetailPage({
                   <button
                     disabled={page <= 1 || isPlaceholderData}
                     onClick={() => setPage((prev) => prev - 1)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 shadow-xs"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 shadow-xs"
                   >
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-4 w-4" />
                     Previous
                   </button>
 
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     {page} / {pagination?.totalPages ?? 1}
                   </span>
 
@@ -591,10 +591,10 @@ export default function MonitorDetailPage({
                       isPlaceholderData
                     }
                     onClick={() => setPage((prev) => prev + 1)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 shadow-xs"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 shadow-xs"
                   >
                     Next
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -710,7 +710,7 @@ function MetricCard({
         </div>
       )}
 
-      <span className="mt-2 block text-[11px] text-muted-foreground truncate">
+      <span className="mt-2 block text-xs text-muted-foreground truncate">
         {footer}
       </span>
     </div>
@@ -721,14 +721,14 @@ function LoadingPanel({ message }: { message: string }) {
   return (
     <div className="flex h-48 flex-col items-center justify-center gap-3">
       <RefreshCw className="h-6 w-6 animate-spin text-emerald-500" />
-      <p className="text-xs text-muted-foreground">{message}</p>
+      <p className="text-sm text-muted-foreground">{message}</p>
     </div>
   );
 }
 
 function ErrorPanel({ message }: { message: string }) {
   return (
-    <div className="flex h-48 items-center justify-center text-xs text-destructive">
+    <div className="flex h-48 items-center justify-center text-sm text-destructive">
       {message}
     </div>
   );

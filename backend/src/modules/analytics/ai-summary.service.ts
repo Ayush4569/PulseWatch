@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
+import crypto from "node:crypto";
 import pool from "../../db/client.js";
 import { config } from "../../config/env.js";
-import { CustomError } from "../../utils/apiError.js";
 
 export interface TelemetrySummary {
     totalMonitors: number;
@@ -24,7 +24,110 @@ export interface DashboardAiSummary {
     generatedAt: string;
 }
 
+interface AiSummaryCacheEntry {
+    summary: DashboardAiSummary;
+    fingerprint: string;
+    stateSignature: string;
+    cachedAt: number;
+}
+
+const MAX_CACHE_ENTRIES = 500;
+const HEALTHY_TICK_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes when only check counts/latency tick
+const FALLBACK_COOLDOWN_MS = 60 * 1000; // 1 minute cooldown after a Gemini failure/429
+
+const summaryCache = new Map<string, AiSummaryCacheEntry>();
+const inFlightRequests = new Map<string, Promise<DashboardAiSummary>>();
+
+const setCachedSummary = (userId: string, entry: AiSummaryCacheEntry) => {
+    if (summaryCache.has(userId)) {
+        summaryCache.delete(userId);
+    } else if (summaryCache.size >= MAX_CACHE_ENTRIES) {
+        const oldestKey = summaryCache.keys().next().value;
+        if (oldestKey !== undefined) {
+            summaryCache.delete(oldestKey);
+        }
+    }
+    summaryCache.set(userId, entry);
+};
+
+const hashString = (input: string): string =>
+    crypto.createHash("sha256").update(input).digest("hex");
+
+const buildDeterministicFallbackSummary = (
+    telemetry: TelemetrySummary,
+    openIncidents: Array<{ url: string; failure_reason: string }>
+): DashboardAiSummary => {
+    const { totalMonitors, activeMonitors, uptimePercent, avgLatencyMs, totalChecksAnalyzed } =
+        telemetry;
+
+    let status: DashboardAiSummary["status"] = "HEALTHY";
+    if (openIncidents.length > 0 || (uptimePercent !== null && uptimePercent < 95)) {
+        status = "CRITICAL";
+    } else if (
+        (uptimePercent !== null && uptimePercent < 99) ||
+        (avgLatencyMs !== null && avgLatencyMs > 300)
+    ) {
+        status = "DEGRADED";
+    }
+
+    const headline =
+        status === "CRITICAL"
+            ? `${openIncidents.length} active incident${openIncidents.length === 1 ? "" : "s"} detected across ${totalMonitors} monitor${totalMonitors === 1 ? "" : "s"}.`
+            : status === "DEGRADED"
+              ? `Fleet availability is ${uptimePercent ?? 0}% with elevated latency (${avgLatencyMs ?? "N/A"}ms).`
+              : `All ${activeMonitors} active monitor${activeMonitors === 1 ? "" : "s"} operating normally at ${uptimePercent ?? 100}% uptime.`;
+
+    const summary = `Telemetry covers ${totalChecksAnalyzed} checks across ${totalMonitors} monitor${totalMonitors === 1 ? "" : "s"} (${activeMonitors} active) with ${openIncidents.length} open incident${openIncidents.length === 1 ? "" : "s"}.`;
+
+    const firstIncident = openIncidents[0];
+    const keyFindings = [
+        `Fleet uptime: ${uptimePercent !== null ? `${uptimePercent}%` : "N/A"} across ${totalChecksAnalyzed} checks`,
+        `Average response latency: ${avgLatencyMs !== null ? `${avgLatencyMs}ms` : "N/A"}`,
+        firstIncident
+            ? `Open incident on ${firstIncident.url}: ${firstIncident.failure_reason}`
+            : "No active incidents currently open",
+    ];
+
+    const recommendations =
+        firstIncident
+            ? [
+                  `Investigate failing endpoint ${firstIncident.url} (${firstIncident.failure_reason}).`,
+                  "Review recent check logs for error patterns.",
+              ]
+            : [
+                  "Continue monitoring endpoint latency trends.",
+                  "Ensure critical endpoints have active health checks enabled.",
+              ];
+
+    return {
+        status,
+        headline,
+        summary,
+        keyFindings,
+        recommendations,
+        telemetry,
+        aiPowered: false,
+        generatedAt: new Date().toISOString(),
+    };
+};
+
 export const getDashboardAiSummaryService = async (
+    userId: string
+): Promise<DashboardAiSummary> => {
+    const existingInFlight = inFlightRequests.get(userId);
+    if (existingInFlight) {
+        return existingInFlight;
+    }
+
+    const requestPromise = generateOrGetCachedSummary(userId).finally(() => {
+        inFlightRequests.delete(userId);
+    });
+
+    inFlightRequests.set(userId, requestPromise);
+    return requestPromise;
+};
+
+const generateOrGetCachedSummary = async (
     userId: string
 ): Promise<DashboardAiSummary> => {
     const client = await pool.connect();
@@ -133,10 +236,52 @@ export const getDashboardAiSummaryService = async (
         }
 
         if (!config.GEMINI_API_KEY) {
-            throw new CustomError(
-                500,
-                "GEMINI_API_KEY is not configured in backend environment."
-            );
+            return buildDeterministicFallbackSummary(telemetry, openIncidents);
+        }
+
+        const stateSignature = hashString(
+            JSON.stringify({
+                totalMonitors,
+                activeMonitors,
+                openIncidents: openIncidents.map((i) => ({
+                    id: i.id,
+                    url: i.url,
+                    reason: i.failure_reason,
+                })),
+                monitorStates: monitors.map((m) => ({
+                    id: m.id,
+                    isActive: m.is_active,
+                    lastStatus: m.last_status,
+                })),
+            })
+        );
+
+        const fingerprint = hashString(
+            JSON.stringify({
+                stateSignature,
+                totalChecks,
+                successfulChecks,
+                avgLatencyMs,
+            })
+        );
+
+        const now = Date.now();
+        const cached = summaryCache.get(userId);
+        if (cached) {
+            const ageMs = now - cached.cachedAt;
+            const ttl = cached.summary.aiPowered
+                ? HEALTHY_TICK_COOLDOWN_MS
+                : FALLBACK_COOLDOWN_MS;
+
+            // 1. Zero telemetry change: reuse cached summary indefinitely
+            if (cached.fingerprint === fingerprint && (cached.summary.aiPowered || ageMs < ttl)) {
+                return cached.summary;
+            }
+
+            // 2. Meaningful state unchanged (only check counts/latency ticked): respect cooldown
+            if (cached.stateSignature === stateSignature && ageMs < ttl) {
+                return cached.summary;
+            }
         }
 
         const ai = new GoogleGenAI({ apiKey: config.GEMINI_API_KEY });
@@ -191,8 +336,8 @@ export const getDashboardAiSummaryService = async (
     "recommendations": ["Recommendation 1", "Recommendation 2"]
     }`;
 
-        const primaryModel = config.PRIMARY_GEMINI_MODEL
-        const secondaryModel = config.SECONDARY_GEMINI_MODEL
+        const primaryModel = config.PRIMARY_GEMINI_MODEL;
+        const secondaryModel = config.SECONDARY_GEMINI_MODEL;
 
         let response;
         let activeModel = primaryModel;
@@ -212,24 +357,58 @@ export const getDashboardAiSummaryService = async (
                 primaryError
             );
             activeModel = secondaryModel;
-            response = await ai.models.generateContent({
-                model: secondaryModel,
-                contents: prompt,
-                config: {
-                    responseMimeType: "application/json",
-                    temperature: 0.2,
-                },
-            });
+            try {
+                response = await ai.models.generateContent({
+                    model: secondaryModel,
+                    contents: prompt,
+                    config: {
+                        responseMimeType: "application/json",
+                        temperature: 0.2,
+                    },
+                });
+            } catch (secondaryError) {
+                console.warn(
+                    `Secondary Gemini model (${secondaryModel}) also failed. Returning deterministic fallback summary:`,
+                    secondaryError
+                );
+                const fallback = buildDeterministicFallbackSummary(telemetry, openIncidents);
+                setCachedSummary(userId, {
+                    summary: fallback,
+                    fingerprint,
+                    stateSignature,
+                    cachedAt: Date.now(),
+                });
+                return fallback;
+            }
         }
 
         const text = response.text;
         if (!text) {
-            throw new CustomError(502, "Gemini API returned an empty response.");
+            const fallback = buildDeterministicFallbackSummary(telemetry, openIncidents);
+            setCachedSummary(userId, {
+                summary: fallback,
+                fingerprint,
+                stateSignature,
+                cachedAt: Date.now(),
+            });
+            return fallback;
         }
 
-        const parsed = JSON.parse(text);
+        let parsed: Partial<DashboardAiSummary>;
+        try {
+            parsed = JSON.parse(text);
+        } catch {
+            const fallback = buildDeterministicFallbackSummary(telemetry, openIncidents);
+            setCachedSummary(userId, {
+                summary: fallback,
+                fingerprint,
+                stateSignature,
+                cachedAt: Date.now(),
+            });
+            return fallback;
+        }
 
-        return {
+        const result: DashboardAiSummary = {
             status:
                 parsed.status ||
                 (openIncidents.length > 0 ? "CRITICAL" : "HEALTHY"),
@@ -246,6 +425,15 @@ export const getDashboardAiSummaryService = async (
             model: activeModel,
             generatedAt: new Date().toISOString(),
         };
+
+        setCachedSummary(userId, {
+            summary: result,
+            fingerprint,
+            stateSignature,
+            cachedAt: Date.now(),
+        });
+
+        return result;
     } finally {
         client.release();
     }

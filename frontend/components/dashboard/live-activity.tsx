@@ -14,8 +14,8 @@ export function LiveActivity({ checks, getMonitorUrl }: LiveActivityProps) {
     return (
       <div className="rounded-xl border border-border bg-card p-6 text-center shadow-sm">
         <Radio className="mx-auto h-7 w-7 text-muted-foreground animate-pulse" />
-        <p className="mt-2 text-xs font-medium text-foreground">Live Check Stream</p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">
+        <p className="mt-2 text-sm font-medium text-foreground">Live Check Stream</p>
+        <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
           Waiting for live WebSocket health check events...
         </p>
       </div>
@@ -30,11 +30,11 @@ export function LiveActivity({ checks, getMonitorUrl }: LiveActivityProps) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
+          <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
             Live Check Stream
           </h3>
         </div>
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {checks.length} events received
         </span>
       </div>
@@ -48,7 +48,7 @@ export function LiveActivity({ checks, getMonitorUrl }: LiveActivityProps) {
           return (
             <div
               key={`${check.monitorId}-${check.checkedAt}`}
-              className={`flex items-center justify-between rounded-lg p-2.5 text-xs transition-all animate-in fade-in slide-in-from-top-1 duration-150 ${
+              className={`flex items-center justify-between rounded-lg p-2.5 text-sm transition-all animate-in fade-in slide-in-from-top-1 duration-150 ${
                 check.success
                   ? "bg-accent/40 hover:bg-accent text-foreground"
                   : "bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-300"
@@ -77,7 +77,7 @@ export function LiveActivity({ checks, getMonitorUrl }: LiveActivityProps) {
                 </span>
               </div>
 
-              <span className="text-[11px] text-muted-foreground shrink-0 ml-2">
+              <span className="text-xs text-muted-foreground shrink-0 ml-2">
                 {formatTimeAgo(check.checkedAt)}
               </span>
             </div>

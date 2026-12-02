@@ -70,19 +70,19 @@ export function MonitorList({
   if (error && monitors.length === 0) {
     return (
       <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card p-8 text-center shadow-sm">
-        <p className="text-sm text-foreground font-medium">
+        <p className="text-base text-foreground font-medium">
           Unable to load your monitors.
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {getApiErrorMessage(error)}
         </p>
 
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
+          className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
         >
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-4 w-4" />
           Try again
         </button>
       </div>
@@ -104,7 +104,7 @@ export function MonitorList({
             aria-label="Search monitors by URL or hostname"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-xs text-foreground placeholder-muted-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition"
+            className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-sm text-foreground placeholder-muted-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition"
           />
         </div>
       )}
@@ -113,13 +113,13 @@ export function MonitorList({
         <div className="rounded-xl border border-border bg-card p-10 text-center shadow-sm">
           <Radio className="mx-auto mb-3 h-8 w-8 text-muted-foreground/60" />
 
-          <p className="text-sm font-semibold text-foreground">
+          <p className="text-base font-semibold text-foreground">
             {monitors.length === 0
               ? "You haven't created any monitors yet"
               : "No monitors match your search"}
           </p>
 
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             {monitors.length === 0
               ? "Start tracking your HTTP endpoints and APIs in real time."
               : "Try searching with a different URL or keyword."}
@@ -129,7 +129,7 @@ export function MonitorList({
             <button
               type="button"
               onClick={onCreateMonitor}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-sm active:scale-95"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-sm active:scale-95"
             >
               <Plus className="h-4 w-4" />
               Create your first monitor

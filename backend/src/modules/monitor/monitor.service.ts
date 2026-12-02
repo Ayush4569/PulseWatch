@@ -206,15 +206,19 @@ const updateMontiorService = async (
     monitorId: string
 ) => {
     const client = await pool.connect();
+    let transactionStarted = false;
 
     try {
+        await client.query("BEGIN");
+        transactionStarted = true;
+
         const monitor = await client.query(
-            `SELECT id, url, interval_seconds, is_active FROM monitors WHERE id = $1 AND user_id = $2`,
+            `SELECT id, url, interval_seconds, is_active FROM monitors WHERE id = $1 AND user_id = $2 FOR UPDATE`,
             [monitorId, userId]
         );
 
         if (monitor.rows.length == 0) {
-            throw new CustomError(404, "Monitor not found")
+            throw new CustomError(404, "Monitor not found");
         }
         const newUrl = url ?? monitor.rows[0].url;
         const newInterval = interval ?? monitor.rows[0].interval_seconds;
@@ -248,8 +252,18 @@ const updateMontiorService = async (
             await registerMonitorScheduler(monitorId, updatedMonitor.interval);
         }
 
+        await client.query("COMMIT");
+        transactionStarted = false;
+
         return updatedMonitor;
     } catch (error) {
+        if (transactionStarted) {
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollBackError) {
+                console.error("Failed to roll back monitor update:", rollBackError);
+            }
+        }
         if (error instanceof CustomError) {
             throw error;
         }
@@ -358,8 +372,20 @@ const toggleMonitorStatusService = async (
     isActive: boolean
 ) => {
     const client = await pool.connect();
+    let transactionStarted = false;
 
     try {
+        await client.query("BEGIN");
+        transactionStarted = true;
+
+        const existingResult = await client.query(
+            `SELECT id FROM monitors WHERE id = $1 AND user_id = $2 FOR UPDATE`,
+            [monitorId, userId]
+        );
+
+        if (existingResult.rows.length === 0) {
+            throw new CustomError(404, "Monitor not found");
+        }
 
         const result = await client.query(
             `UPDATE monitors
@@ -374,10 +400,6 @@ const toggleMonitorStatusService = async (
             [isActive, monitorId, userId]
         );
 
-        if (result.rows.length === 0) {
-            throw new CustomError(404, "Monitor not found");
-        }
-
         const updatedMonitor = result.rows[0];
 
         if (updatedMonitor.isActive) {
@@ -389,8 +411,18 @@ const toggleMonitorStatusService = async (
             await removeMonitorScheduler(updatedMonitor.id);
         }
 
+        await client.query("COMMIT");
+        transactionStarted = false;
+
         return updatedMonitor;
     } catch (error) {
+        if (transactionStarted) {
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollBackError) {
+                console.error("Failed to roll back monitor status update:", rollBackError);
+            }
+        }
         if (error instanceof CustomError) {
             throw error;
         }

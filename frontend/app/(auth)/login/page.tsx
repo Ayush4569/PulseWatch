@@ -76,9 +76,9 @@ function LoginForm() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition group"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition group"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             <span>Back to home</span>
           </Link>
         </div>
@@ -96,8 +96,8 @@ function LoginForm() {
             </span>
           </Link>
 
-          <h1 className="mt-3 text-xl font-bold text-foreground">Welcome back</h1>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <h1 className="mt-3 text-2xl font-bold text-foreground">Welcome back</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Sign in to monitor your services in real time
           </p>
         </header>
@@ -106,7 +106,7 @@ function LoginForm() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-xs font-semibold text-foreground/80"
+              className="mb-1.5 block text-sm font-semibold text-foreground/80"
             >
               Email address
             </label>
@@ -130,7 +130,7 @@ function LoginForm() {
           <div>
             <label
               htmlFor="password"
-              className="mb-1 block text-xs font-semibold text-foreground/80"
+              className="mb-1.5 block text-sm font-semibold text-foreground/80"
             >
               Password
             </label>
@@ -175,9 +175,9 @@ function LoginForm() {
             type="button"
             onClick={handleExploreAsGuest}
             disabled={isGuestStarting}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Sparkles className="h-4 w-4" />
             <span>
               {isGuestStarting
                 ? "Starting guest session..."
@@ -186,7 +186,7 @@ function LoginForm() {
           </button>
         </div>
 
-        <footer className="border-t border-border pt-4 text-center text-xs text-muted-foreground">
+        <footer className="border-t border-border pt-4 text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
             href="/register"

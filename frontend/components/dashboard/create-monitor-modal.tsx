@@ -93,7 +93,7 @@ export function CreateMonitorModal({
             <h2 className="text-lg font-bold text-foreground">
               Create New Monitor
             </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Configure uptime & latency monitoring for any domain or URL.
             </p>
           </div>
@@ -109,7 +109,7 @@ export function CreateMonitorModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {error && (
-            <div className="flex flex-col gap-1.5 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-xs text-red-600 dark:text-red-300">
+            <div className="flex flex-col gap-1.5 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-600 dark:text-red-300">
               <div className="flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
                 <span className="font-medium">{error}</span>
@@ -127,7 +127,7 @@ export function CreateMonitorModal({
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-foreground mb-1.5">
+            <label className="block text-sm font-semibold text-foreground mb-1.5">
               Target URL or Domain <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -145,7 +145,7 @@ export function CreateMonitorModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-foreground mb-1.5">
+            <label className="block text-sm font-semibold text-foreground mb-1.5">
               Check Interval
             </label>
             <div className="relative">
@@ -168,14 +168,14 @@ export function CreateMonitorModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="rounded-lg border border-border px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition"
+              className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-xs font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 disabled:opacity-50 active:scale-95 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 disabled:opacity-50 active:scale-95 shadow-sm"
             >
               {isSubmitting ? "Creating..." : "Start Monitoring"}
             </button>

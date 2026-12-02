@@ -68,8 +68,19 @@ const performHealthCheckService = async (monitorId: string, jobId: string) => {
     const client = await pool.connect();
 
     try {
-        const insertResult = await client.query(
-            `
+        // Re-verify monitor still exists and is active after potentially slow fetch()
+        const activeCheck = await client.query(
+            `SELECT is_active AS "isActive" FROM monitors WHERE id = $1`,
+            [monitorId]
+        );
+        if (activeCheck.rows.length === 0 || !activeCheck.rows[0].isActive) {
+            return null;
+        }
+
+        let insertResult;
+        try {
+            insertResult = await client.query(
+                `
         INSERT INTO monitor_checks
         (monitor_id,status_code,latency_ms,success,error_message,job_id)
         VALUES ($1, $2, $3, $4, $5, $6)
@@ -85,8 +96,15 @@ const performHealthCheckService = async (monitorId: string, jobId: string) => {
             error_message AS "errorMessage",
             checked_at AS "checkedAt";
       `,
-            [monitorId, statusCode, latency, success, errorMessage, jobId]
-        );
+                [monitorId, statusCode, latency, success, errorMessage, jobId]
+            );
+        } catch (insertError) {
+            // Monitor was deleted concurrently right after the SELECT check
+            if ((insertError as { code?: string })?.code === "23503") {
+                return null;
+            }
+            throw insertError;
+        }
         const check = insertResult.rows[0];
 
         if (!check) {

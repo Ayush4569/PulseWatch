@@ -24,10 +24,10 @@ export function LatencyChart({
   if (data.length === 0) {
     return (
       <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           No time-series check data recorded yet.
         </p>
-        <p className="mt-1 text-[11px] text-muted-foreground/80">
+        <p className="mt-1 text-xs text-muted-foreground/80">
           Live checks will populate this chart in real time.
         </p>
       </div>
@@ -37,10 +37,10 @@ export function LatencyChart({
   return (
     <div className="rounded-xl border border-border bg-card p-5 shadow-xs transition-colors duration-200">
       <div className="flex items-center justify-between border-b border-border/80 pb-3 mb-4">
-        <h3 className="text-xs font-bold text-foreground uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
           {title}
         </h3>
-        <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+        <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
           {data.length} datapoints
         </span>
       </div>
@@ -89,8 +89,8 @@ export function LatencyChart({
                 if (active && payload && payload.length) {
                   const item = payload[0].payload as LatencyDataPoint;
                   return (
-                    <div className="rounded-xl border border-border bg-popover/95 backdrop-blur-md p-3 shadow-xl text-xs text-popover-foreground transition-all">
-                      <p className="text-muted-foreground text-[11px]">
+                    <div className="rounded-xl border border-border bg-popover/95 backdrop-blur-md p-3 shadow-xl text-sm text-popover-foreground transition-all">
+                      <p className="text-muted-foreground text-xs">
                         {item.rawTime || item.checkedAt}
                       </p>
                       <p className="mt-1.5 font-bold text-foreground">
@@ -99,7 +99,7 @@ export function LatencyChart({
                           {formatLatency(item.latencyMs)}
                         </span>
                       </p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                      <p className="text-xs text-muted-foreground mt-0.5">
                         Status:{" "}
                         <span
                           className={`font-semibold ${
