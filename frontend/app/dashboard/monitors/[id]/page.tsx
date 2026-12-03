@@ -214,9 +214,9 @@ export default function MonitorDetailPage({
         <div>
           <Link
             href="/dashboard/monitors"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-4 w-4" />
             Back to Monitors
           </Link>
         </div>
@@ -456,7 +456,7 @@ export default function MonitorDetailPage({
         </section>
 
         {/* Recent check log */}
-        <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+        <section className="overflow-hidden rounded-xl border border-border/90 bg-card shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs">
           <div className="flex flex-col gap-3 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-emerald-500" />
@@ -684,7 +684,7 @@ function MetricCard({
 
   return (
     <div
-      className={`group rounded-xl border border-border bg-card p-4 shadow-xs hover:shadow-md hover:border-border/80 hover:-translate-y-0.5 transition-all duration-200 ${className}`}
+      className={`group rounded-xl border border-border/90 bg-card p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs hover:shadow-md hover:border-border hover:-translate-y-0.5 transition-all duration-200 ${className}`}
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">

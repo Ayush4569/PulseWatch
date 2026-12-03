@@ -104,13 +104,13 @@ export function MonitorList({
             aria-label="Search monitors by URL or hostname"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            className="w-full rounded-lg border border-border bg-card py-2 pl-9 pr-3 text-sm text-foreground placeholder-muted-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition"
+            className="w-full rounded-xl border border-slate-200/90 dark:border-border bg-white/90 dark:bg-card py-2.5 pl-9 pr-3 text-sm text-foreground placeholder-muted-foreground shadow-2xs focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
           />
         </div>
       )}
 
       {filteredMonitors.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card p-10 text-center shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 dark:border-border bg-white/90 dark:bg-card p-10 text-center shadow-[0_8px_24px_-10px_rgba(15,23,42,0.07)] dark:shadow-sm backdrop-blur-sm">
           <Radio className="mx-auto mb-3 h-8 w-8 text-muted-foreground/60" />
 
           <p className="text-base font-semibold text-foreground">

@@ -23,14 +23,16 @@ export function OverviewStats({
       value: totalMonitors.toString(),
       description: "Active endpoints tracked",
       icon: Activity,
-      color: "text-blue-500 bg-blue-500/10 border-blue-500/20",
+      color: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20",
+      accentBar: "from-blue-500/70 to-sky-400/70",
     },
     {
       title: "Average Uptime",
       value: formatUptime(avgUptime),
       description: "24-hour historical uptime",
       icon: CheckCircle2,
-      color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
+      color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+      accentBar: "from-emerald-500/70 to-teal-400/70",
     },
     {
       title: "Active Incidents",
@@ -42,15 +44,20 @@ export function OverviewStats({
       icon: ShieldAlert,
       color:
         activeIncidentsCount > 0
-          ? "text-red-500 bg-red-500/10 border-red-500/20"
-          : "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
+          ? "text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20"
+          : "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+      accentBar:
+        activeIncidentsCount > 0
+          ? "from-red-500/80 to-rose-400/80"
+          : "from-emerald-500/70 to-teal-400/70",
     },
     {
       title: "Avg Response Time",
       value: formatLatency(avgLatencyMs),
       description: "Mean check latency",
       icon: Clock,
-      color: "text-amber-500 bg-amber-500/10 border-amber-500/20",
+      color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+      accentBar: "from-amber-500/70 to-orange-400/70",
     },
   ];
 
@@ -61,8 +68,9 @@ export function OverviewStats({
         return (
           <div
             key={stat.title}
-            className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:border-border/80"
+            className="group relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-border/90 bg-white/90 dark:bg-card backdrop-blur-md p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] dark:shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(15,23,42,0.12)] dark:hover:shadow-md hover:border-slate-300/80 dark:hover:border-border"
           >
+            <div className={`absolute inset-x-0 top-0 h-[3px] bg-linear-to-r ${stat.accentBar} opacity-80 dark:opacity-50`} />
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">
                 {stat.title}

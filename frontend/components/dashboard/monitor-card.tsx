@@ -88,12 +88,12 @@ export function MonitorCard({ monitor }: MonitorCardProps) {
 
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl border bg-card p-5 shadow-sm transition-all duration-200 hover:shadow-md ${
+      className={`group relative overflow-hidden rounded-2xl border bg-white/95 dark:bg-card backdrop-blur-sm p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.07)] dark:shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(15,23,42,0.12)] dark:hover:shadow-md ${
         isDown
-          ? "border-red-500/40 bg-red-500/5 dark:bg-red-950/10"
+          ? "border-red-300/90 bg-red-50/80 dark:border-red-500/40 dark:bg-red-950/10"
           : isPaused
-          ? "border-border/60 opacity-80"
-          : "border-border hover:border-emerald-500/30"
+          ? "border-slate-200/70 dark:border-border/80 opacity-80"
+          : "border-slate-200/80 dark:border-border/90 hover:border-emerald-300/80 dark:hover:border-emerald-500/40"
       }`}
     >
       {/* Active Incident Warning Banner */}

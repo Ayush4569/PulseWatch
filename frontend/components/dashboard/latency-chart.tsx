@@ -35,7 +35,7 @@ export function LatencyChart({
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 shadow-xs transition-colors duration-200">
+    <div className="rounded-xl border border-border/90 bg-card p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs transition-colors duration-200">
       <div className="flex items-center justify-between border-b border-border/80 pb-3 mb-4">
         <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
           {title}

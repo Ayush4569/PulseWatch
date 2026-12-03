@@ -12,7 +12,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
-      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground transition-all duration-200 active:scale-95 ${className}`}
+      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-2xs hover:bg-accent hover:text-foreground transition-all duration-200 active:scale-95 ${className}`}
       title={`Toggle theme (current: ${resolvedTheme})`}
     >
       <Sun className="h-4 w-4 rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0 text-amber-500" />

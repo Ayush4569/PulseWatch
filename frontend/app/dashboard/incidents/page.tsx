@@ -75,7 +75,7 @@ export default function IncidentsPage() {
               </span>
               <span>Incidents Log</span>
             </h1>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               Real-time incident detection and automated recovery tracking powered by health checks.
             </p>
           </div>
@@ -179,10 +179,10 @@ export default function IncidentsPage() {
               return (
                 <div
                   key={incident.id}
-                  className={`rounded-xl border p-5 shadow-xs transition-all hover:shadow-md ${
+                  className={`rounded-xl border p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs transition-all hover:shadow-md ${
                     isOpen
-                      ? "border-red-500/40 bg-red-500/5 dark:bg-red-950/20"
-                      : "border-border bg-card"
+                      ? "border-red-500/40 bg-red-50/70 dark:bg-red-950/20"
+                      : "border-border/90 bg-card"
                   }`}
                 >
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

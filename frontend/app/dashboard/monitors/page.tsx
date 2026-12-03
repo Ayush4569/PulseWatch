@@ -68,7 +68,9 @@ export default function MonitorsPage() {
         <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-foreground">
-              <Radio className="h-6 w-6 text-emerald-500 dark:text-emerald-400" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+                <Radio className="h-5 w-5" />
+              </span>
               <span>All Monitors</span>
             </h1>
 
@@ -96,7 +98,7 @@ export default function MonitorsPage() {
             <button
               type="button"
               onClick={handleOpenCreateModal}
-              className="flex items-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-sm active:scale-95"
+              className="flex items-center gap-1.5 rounded-lg bg-linear-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:from-emerald-400 hover:to-emerald-500 shadow-[0_1px_2px_rgba(16,185,129,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-95"
             >
               <Plus className="h-4 w-4" />
               <span>New Monitor</span>

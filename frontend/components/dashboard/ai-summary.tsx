@@ -104,20 +104,21 @@ export function AiDashboardSummary() {
   const StatusIcon = statusConfig.icon;
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-border bg-linear-to-br from-card via-card to-muted/20 p-5 sm:p-6 shadow-xs transition-all">
+    <section className="relative h-full flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-200/80 dark:border-border bg-white/90 dark:bg-card backdrop-blur-md p-5 sm:p-6 shadow-[0_8px_30px_-10px_rgba(15,23,42,0.07)] dark:shadow-xs transition-all">
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-emerald-500 via-teal-400 to-sky-400 opacity-85 dark:opacity-60" />
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/70 dark:border-border/60 pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-tr from-emerald-500/20 via-teal-500/20 to-cyan-500/20 text-emerald-500 dark:text-emerald-400 border border-emerald-500/30 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 dark:border-emerald-500/30 shadow-2xs">
             <Sparkles className="h-5 w-5 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-foreground tracking-tight">
+              <h2 className="text-base font-bold text-slate-900 dark:text-foreground tracking-tight">
                 AI Telemetry Intelligence
               </h2>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-slate-500 dark:text-muted-foreground">
               Automated synthesis across active endpoints, latency, and incident reports.
             </p>
           </div>
@@ -167,11 +168,11 @@ export function AiDashboardSummary() {
       </div>
 
       {/* Main Analysis Body */}
-      <div className="mt-4 space-y-3">
-        <h3 className="text-lg sm:text-xl font-bold text-foreground leading-snug tracking-tight">
+      <div className="mt-4 space-y-2.5">
+        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-foreground leading-snug tracking-tight">
           {headline}
         </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed">
+        <p className="text-sm text-slate-600 dark:text-muted-foreground leading-relaxed">
           {summary}
         </p>
       </div>
@@ -179,14 +180,14 @@ export function AiDashboardSummary() {
       {/* Key Findings Grid */}
       {keyFindings && keyFindings.length > 0 && (
         <div className="mt-5 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground">
             Key Telemetry Findings
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {keyFindings.map((finding, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2.5 rounded-xl border border-border/60 bg-muted/30 p-3 text-sm text-foreground transition hover:border-border"
+                className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 dark:border-border/80 bg-slate-50/70 dark:bg-muted/30 p-3 text-sm text-slate-800 dark:text-foreground transition hover:border-emerald-300/70 dark:hover:border-emerald-500/35 hover:bg-white dark:hover:bg-muted/50"
               >
                 <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
                   <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -200,7 +201,7 @@ export function AiDashboardSummary() {
 
       {/* Recommendations Box */}
       {recommendations && recommendations.length > 0 && (
-        <div className="mt-5 rounded-xl border border-border/80 bg-accent/40 p-4">
+        <div className="mt-5 rounded-xl border border-amber-500/25 dark:border-border/80 bg-amber-50/70 dark:bg-accent/40 p-4">
           <div className="flex items-start gap-2.5">
             <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-500 dark:text-amber-400">
               <Lightbulb className="h-3.5 w-3.5" />

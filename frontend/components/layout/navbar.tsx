@@ -64,7 +64,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md transition-colors duration-200">
+      <header className="sticky top-0 z-40 w-full border-b border-slate-200/70 dark:border-border/80 bg-white/80 dark:bg-background/80 backdrop-blur-md shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-none transition-colors duration-200">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo & Desktop Navigation */}
           <div className="flex items-center gap-8">
@@ -92,8 +92,8 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                     href={item.href}
                     className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 ${
                       isActive
-                        ? "bg-accent text-foreground font-semibold shadow-xs"
-                        : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold shadow-2xs"
+                        : "text-slate-600 dark:text-muted-foreground hover:bg-slate-100/80 dark:hover:bg-muted/80 hover:text-slate-900 dark:hover:text-foreground border border-transparent"
                     }`}
                   >
                     <Icon
@@ -124,7 +124,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {user?.isGuest && (
               <Link
                 href="/register"
-                className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3 py-1.5 text-sm font-semibold text-white dark:text-neutral-950 shadow-sm transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
+                className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3 py-1.5 text-sm font-semibold text-white dark:text-neutral-950 shadow-xs transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
               >
                 <span>Sign Up Free</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -170,16 +170,6 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
               <ThemeToggle />
             </div>
 
-            {/* Quick Create Monitor Button */}
-            {onOpenCreateModal && (
-              <button
-                onClick={onOpenCreateModal}
-                className="hidden sm:flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold text-foreground shadow-xs transition hover:bg-accent active:scale-95"
-              >
-                <Plus className="h-4 w-4 text-emerald-500" />
-                <span>New Monitor</span>
-              </button>
-            )}
 
             {/* Desktop User Profile Dropdown */}
             <div className="relative hidden md:block">

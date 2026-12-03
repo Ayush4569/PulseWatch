@@ -79,13 +79,14 @@ function RegisterForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-background px-4 py-12 text-foreground transition-colors duration-200">
+    <main className="relative flex min-h-screen items-center justify-center bg-background px-4 py-12 text-foreground transition-colors duration-200 overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 opacity-20 dark:opacity-15 blur-[100px] bg-linear-to-tr from-emerald-400 via-teal-300 to-cyan-300" />
       {/* Top right theme toggle */}
       <div className="absolute right-6 top-6">
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xl animate-in fade-in duration-300">
+      <div className="w-full max-w-md space-y-6 rounded-2xl border border-border/90 bg-card p-6 sm:p-8 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.1)] dark:shadow-xl animate-in fade-in duration-300">
         <div>
           <Link
             href="/"
