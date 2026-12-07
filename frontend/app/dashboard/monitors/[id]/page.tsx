@@ -31,6 +31,7 @@ import {
   ChevronDown,
   Pause,
   Play,
+  Pencil,
   Trash2,
   Loader2,
   ShieldCheck,
@@ -43,6 +44,7 @@ import { useGetMonitorChartData } from "@/hooks/useMonitorCheckSeries";
 import { useMonitorChecks } from "@/hooks/useMonitorChecks";
 import { useMonitorDetails } from "@/hooks/useMonitorDetails";
 import { useToggleMonitor, useDeleteMonitor } from "@/hooks/useMonitorActions";
+import { EditMonitorModal } from "@/components/dashboard/edit-monitor-modal";
 
 import type { Duration } from "@/lib/types";
 
@@ -69,6 +71,7 @@ export default function MonitorDetailPage({
   const [page, setPage] = useState(1);
   const [range, setRange] = useState<Duration>("24h");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
 
   // Monitor base info (isActive, url, interval)
   const {
@@ -205,7 +208,7 @@ export default function MonitorDetailPage({
   const pagination = checksData?.pagination;
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
+    <div className="min-h-screen bg-saas-subtle text-foreground transition-colors duration-200">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
@@ -241,23 +244,23 @@ export default function MonitorDetailPage({
 
               {/* Status Badge */}
               <div
-                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                   isPaused
-                    ? "border-muted-foreground/30 bg-muted text-muted-foreground"
+                    ? "border-border bg-muted text-muted-foreground"
                     : Number(analytics.failedChecks) > 0 &&
                       Number(analytics.successfulChecks) === 0
-                    ? "border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400"
-                    : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                    ? "border-[#EF4444]/25 bg-[#EF4444]/10 text-[#EF4444]"
+                    : "border-[#22C55E]/25 bg-[#22C55E]/10 text-emerald-700 dark:text-[#22C55E]"
                 }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
                     isPaused
-                      ? "bg-muted-foreground"
+                      ? "bg-[#A1A1AA]"
                       : Number(analytics.failedChecks) > 0 &&
                         Number(analytics.successfulChecks) === 0
-                      ? "bg-red-500 animate-ping"
-                      : "bg-emerald-500 animate-pulse"
+                      ? "bg-[#EF4444] animate-ping"
+                      : "bg-[#22C55E]"
                   }`}
                 />
                 <span>
@@ -296,6 +299,16 @@ export default function MonitorDetailPage({
                 <Pause className="h-4 w-4 text-muted-foreground" />
               )}
               <span>{isPaused ? "Resume Monitoring" : "Pause Monitoring"}</span>
+            </button>
+
+            {/* Edit Button */}
+            <button
+              onClick={() => setShowEditModal(true)}
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-sm font-medium text-foreground hover:border-[#F97316]/35 hover:bg-accent transition active:scale-95"
+              title="Edit monitor"
+            >
+              <Pencil className="h-4 w-4 text-[#F97316]" />
+              <span>Edit</span>
             </button>
 
             {/* Delete Button */}
@@ -364,16 +377,16 @@ export default function MonitorDetailPage({
             unit="%"
             decimals={1}
             footer="Target: 99.9% uptime SLA"
-            icon={<ShieldCheck className="h-4 w-4 text-emerald-500" />}
-            className="animate-fade-in-up delay-75"
+            icon={<ShieldCheck className="h-4 w-4 text-[#22C55E]" />}
+            className="animate-fade-in-up anim-delay-75"
             progressBar={{
               value: analytics.uptime != null ? Number(analytics.uptime) : 100,
               colorClass:
                 (analytics.uptime != null ? Number(analytics.uptime) : 100) >= 99
-                  ? "bg-emerald-500"
+                  ? "bg-[#22C55E]"
                   : (analytics.uptime != null ? Number(analytics.uptime) : 100) >= 95
-                  ? "bg-amber-500"
-                  : "bg-red-500",
+                  ? "bg-[#F59E0B]"
+                  : "bg-[#EF4444]",
             }}
           />
 
@@ -383,16 +396,16 @@ export default function MonitorDetailPage({
             unit=" ms"
             decimals={0}
             footer={`Min: ${formatLatency(analytics.minLatency)} / Max: ${formatLatency(analytics.maxLatency)}`}
-            icon={<Activity className="h-4 w-4 text-blue-500" />}
-            className="animate-fade-in-up delay-150"
+            icon={<Activity className="h-4 w-4 text-[#F97316]" />}
+            className="animate-fade-in-up anim-delay-150"
           />
 
           <MetricCard
             label="Total Checks"
             value={analytics.totalChecks}
             footer={`Passed: ${analytics.successfulChecks} · Failed: ${analytics.failedChecks}`}
-            icon={<CheckCircle2 className="h-4 w-4 text-purple-500" />}
-            className="animate-fade-in-up delay-200"
+            icon={<CheckCircle2 className="h-4 w-4 text-[#F59E0B]" />}
+            className="animate-fade-in-up anim-delay-200"
           />
 
           <MetricCard
@@ -400,8 +413,8 @@ export default function MonitorDetailPage({
             value={`${analytics.interval}s`}
             animate={false}
             footer={`Last check: ${analytics.lastCheckedAt ? formatTimeAgo(analytics.lastCheckedAt) : "Never"}`}
-            icon={<Clock className="h-4 w-4 text-amber-500" />}
-            className="animate-fade-in-up delay-300"
+            icon={<Clock className="h-4 w-4 text-muted-foreground" />}
+            className="animate-fade-in-up anim-delay-300"
           />
         </div>
 
@@ -456,10 +469,10 @@ export default function MonitorDetailPage({
         </section>
 
         {/* Recent check log */}
-        <section className="overflow-hidden rounded-xl border border-border/90 bg-card shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs">
+        <section className="overflow-hidden rounded-2xl border border-border bg-card">
           <div className="flex flex-col gap-3 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-emerald-500" />
+            <div className="flex items-center gap-2.5">
+              <Zap className="h-4 w-4 text-[#F97316]" />
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
                   Recent Check Log
@@ -602,6 +615,16 @@ export default function MonitorDetailPage({
           )}
         </section>
       </main>
+
+      <EditMonitorModal
+        isOpen={showEditModal}
+        onClose={() => setShowEditModal(false)}
+        monitor={{
+          id: monitorId,
+          url: monitorDetails?.url ?? analytics.url,
+          interval: monitorDetails?.interval ?? analytics.interval,
+        }}
+      />
     </div>
   );
 }
@@ -684,7 +707,7 @@ function MetricCard({
 
   return (
     <div
-      className={`group rounded-xl border border-border/90 bg-card p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs hover:shadow-md hover:border-border hover:-translate-y-0.5 transition-all duration-200 ${className}`}
+      className={`group rounded-2xl border border-border bg-card p-4 hover:border-[#F97316]/30 transition-colors duration-200 ${className}`}
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">

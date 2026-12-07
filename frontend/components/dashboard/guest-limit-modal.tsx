@@ -53,8 +53,8 @@ export function GuestLimitModal({ isOpen, onClose }: GuestLimitModalProps) {
         </button>
 
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 mb-4">
-            <Sparkles className="h-6 w-6 animate-pulse" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F97316]/12 text-[#F97316] border border-[#F97316]/25 mb-4">
+            <Sparkles className="h-6 w-6" />
           </div>
 
           <h3 className="text-xl font-bold text-foreground">
@@ -66,14 +66,14 @@ export function GuestLimitModal({ isOpen, onClose }: GuestLimitModalProps) {
         </div>
 
         {/* Feature List */}
-        <div className="mt-5 rounded-xl border border-border/60 bg-muted/30 p-4 space-y-2.5">
+        <div className="mt-5 rounded-xl border border-border bg-muted p-4 space-y-2.5">
           <p className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">
             What you unlock with a free account:
           </p>
           <ul className="space-y-2 text-sm text-foreground">
             {features.map((feature) => (
               <li key={feature} className="flex items-center gap-2">
-                <div className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+                <div className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F97316]/15 text-[#F97316]">
                   <Check className="h-2.5 w-2.5 stroke-3" />
                 </div>
                 <span>{feature}</span>
@@ -86,7 +86,7 @@ export function GuestLimitModal({ isOpen, onClose }: GuestLimitModalProps) {
         <div className="mt-6 flex flex-col gap-2.5">
           <Link
             href="/register"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 dark:bg-emerald-500 py-2.5 text-sm font-bold text-white dark:text-neutral-950 shadow-md transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-98"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-foreground py-2.5 text-sm font-semibold text-background transition hover:opacity-90 active:scale-98"
           >
             <span>Create Free Account (Keep My Monitor)</span>
             <ArrowRight className="h-4 w-4" />

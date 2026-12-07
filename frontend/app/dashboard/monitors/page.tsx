@@ -58,7 +58,7 @@ export default function MonitorsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
+    <div className="min-h-screen bg-saas-subtle text-foreground transition-colors duration-200">
       <Navbar onOpenCreateModal={handleOpenCreateModal} />
 
       <main className="mx-auto max-w-7xl space-y-6 sm:space-y-8 px-4 py-6 sm:py-8 sm:px-6 lg:px-8 animate-in fade-in duration-200">
@@ -67,9 +67,9 @@ export default function MonitorsPage() {
         {/* Header */}
         <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-foreground">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                <Radio className="h-5 w-5" />
+            <h1 className="flex items-center gap-2.5 text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F97316]/12 border border-[#F97316]/25 text-[#F97316]">
+                <Radio className="h-4.5 w-4.5" />
               </span>
               <span>All Monitors</span>
             </h1>
@@ -84,12 +84,12 @@ export default function MonitorsPage() {
               type="button"
               onClick={() => void refetch()}
               disabled={isFetching}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50 active:scale-95"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50 active:scale-95"
               title="Refresh monitors"
             >
               <RefreshCw
                 className={`h-4 w-4 text-muted-foreground ${
-                  isFetching ? "animate-spin" : ""
+                  isFetching ? "animate-spin text-[#F97316]" : ""
                 }`}
               />
               <span>{isFetching ? "Refreshing..." : "Refresh"}</span>
@@ -98,7 +98,7 @@ export default function MonitorsPage() {
             <button
               type="button"
               onClick={handleOpenCreateModal}
-              className="flex items-center gap-1.5 rounded-lg bg-linear-to-b from-emerald-500 to-emerald-600 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:from-emerald-400 hover:to-emerald-500 shadow-[0_1px_2px_rgba(16,185,129,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-95"
+              className="flex items-center gap-1.5 rounded-xl bg-foreground px-4 py-2 text-sm font-semibold text-background transition hover:opacity-90 active:scale-95"
             >
               <Plus className="h-4 w-4" />
               <span>New Monitor</span>

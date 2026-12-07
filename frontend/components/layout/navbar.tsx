@@ -64,19 +64,19 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-slate-200/70 dark:border-border/80 bg-white/80 dark:bg-background/80 backdrop-blur-md shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-none transition-colors duration-200">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md transition-colors duration-200">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo & Desktop Navigation */}
           <div className="flex items-center gap-8">
             <Link
               href="/"
-              className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-90"
+              className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-foreground transition-opacity hover:opacity-90"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400">
-                <Activity className="h-5 w-5 animate-pulse" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F97316]/12 text-[#F97316] border border-[#F97316]/25">
+                <Activity className="h-4 w-4" />
               </div>
               <span>
-                Pulse<span className="text-emerald-500 dark:text-emerald-400">Watch</span>
+                Pulse<span className="text-[#F97316]">Watch</span>
               </span>
             </Link>
 
@@ -90,17 +90,15 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 ${
+                    className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
                       isActive
-                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold shadow-2xs"
-                        : "text-slate-600 dark:text-muted-foreground hover:bg-slate-100/80 dark:hover:bg-muted/80 hover:text-slate-900 dark:hover:text-foreground border border-transparent"
+                        ? "bg-[#F97316]/10 text-foreground border border-[#F97316]/25"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground border border-transparent"
                     }`}
                   >
                     <Icon
                       className={`h-4 w-4 ${
-                        isActive
-                          ? "text-emerald-500 dark:text-emerald-400"
-                          : "text-muted-foreground"
+                        isActive ? "text-[#F97316]" : "text-muted-foreground"
                       }`}
                     />
                     {item.label}
@@ -114,8 +112,8 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
           <div className="flex items-center gap-2.5">
             {/* Guest Mode Indicator Badge */}
             {user?.isGuest && (
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B]/10 px-2.5 py-1 text-xs font-medium text-amber-700 dark:text-[#FFE8C8] border border-[#F59E0B]/25">
+                <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
                 <span>Guest (1 Monitor)</span>
               </span>
             )}
@@ -124,7 +122,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {user?.isGuest && (
               <Link
                 href="/register"
-                className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-3 py-1.5 text-sm font-semibold text-white dark:text-neutral-950 shadow-xs transition hover:bg-emerald-500 dark:hover:bg-emerald-400 active:scale-95"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-foreground px-3.5 py-1.5 text-sm font-semibold text-background transition hover:opacity-90 active:scale-95"
               >
                 <span>Sign Up Free</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -134,12 +132,12 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {/* WebSocket Status Indicator */}
             {socketStatus === "connected" && (
               <div
-                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-[#22C55E]/10 text-emerald-700 dark:text-[#22C55E] border-[#22C55E]/25"
                 title="WebSocket Connected: Real-time updates active"
               >
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22C55E]" />
                 </span>
                 <span>Live</span>
               </div>
@@ -147,10 +145,10 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
             {socketStatus === "connecting" && (
               <div
-                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+                className="hidden sm:flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium border bg-[#F59E0B]/10 text-amber-700 dark:text-[#F59E0B] border-[#F59E0B]/25"
                 title="Connecting to WebSocket server..."
               >
-                <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[#F59E0B] animate-pulse" />
                 <span>Connecting...</span>
               </div>
             )}
@@ -170,14 +168,24 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
               <ThemeToggle />
             </div>
 
+            {/* Quick Create Monitor Button */}
+            {onOpenCreateModal && (
+              <button
+                onClick={onOpenCreateModal}
+                className="hidden sm:flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground transition hover:bg-accent active:scale-95"
+              >
+                <Plus className="h-4 w-4 text-[#F97316]" />
+                <span>New Monitor</span>
+              </button>
+            )}
 
             {/* Desktop User Profile Dropdown */}
             <div className="relative hidden md:block">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition"
+                className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition-colors"
               >
-                <UserIcon className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
+                <UserIcon className="h-4 w-4 text-[#F97316]" />
                 <span className="max-w-[100px] truncate">
                   {user?.username}
                 </span>
@@ -189,13 +197,13 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                   className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-popover p-1.5 shadow-xl text-sm z-50 animate-in fade-in zoom-in-95"
                   onMouseLeave={() => setUserMenuOpen(false)}
                 >
-                  <div className="px-3 py-2 border-b border-border/80">
+                  <div className="px-3 py-2 border-b border-border">
                     <div className="flex items-center justify-between">
                       <p className="font-semibold text-foreground truncate">
                         {user?.username}
                       </p>
                       {user?.isGuest && (
-                        <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase">
+                        <span className="rounded bg-[#F59E0B]/15 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-[#FFE8C8] uppercase">
                           Guest
                         </span>
                       )}
@@ -206,11 +214,11 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                   </div>
 
                   {user?.isGuest && (
-                    <div className="p-1 border-b border-border/80">
+                    <div className="p-1 border-b border-border">
                       <Link
                         href="/register"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex w-full items-center justify-between gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition"
+                        className="flex w-full items-center justify-between gap-1 rounded-lg bg-[#F97316]/10 px-2.5 py-1.5 text-xs font-semibold text-[#F97316] hover:bg-[#F97316]/15 transition"
                       >
                         <span>Upgrade to Free Account</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -220,7 +228,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
                   <button
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-red-600 dark:text-red-400 hover:bg-red-500/10 transition text-left mt-1"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[#EF4444] hover:bg-[#EF4444]/10 transition text-left mt-1"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Sign Out
@@ -232,7 +240,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
             {/* Mobile Menu Icon Button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden flex items-center justify-center h-9 w-9 rounded-lg border border-border bg-card text-foreground hover:bg-accent transition active:scale-95 shadow-xs"
+              className="md:hidden flex items-center justify-center h-9 w-9 rounded-xl border border-border bg-card text-foreground hover:bg-accent transition active:scale-95"
               aria-label="Open mobile navigation sidebar"
             >
               <Menu className="h-4 w-4" />
@@ -246,7 +254,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
         <div className="fixed inset-0 z-50 md:hidden">
           {/* Backdrop overlay */}
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
@@ -264,19 +272,19 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-foreground"
+                  className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-foreground"
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
-                    <Activity className="h-4 w-4 animate-pulse" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F97316]/12 text-[#F97316] border border-[#F97316]/25">
+                    <Activity className="h-4 w-4" />
                   </div>
                   <span>
-                    Pulse<span className="text-emerald-500">Watch</span>
+                    Pulse<span className="text-[#F97316]">Watch</span>
                   </span>
                 </Link>
 
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-accent hover:text-foreground transition"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-border text-muted-foreground hover:bg-accent hover:text-foreground transition"
                   aria-label="Close sidebar"
                 >
                   <X className="h-4 w-4" />
@@ -285,9 +293,9 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
               {/* Guest Notification in Mobile Sidebar */}
               {user?.isGuest && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 space-y-2">
-                  <div className="flex items-center gap-2 text-sm font-bold text-amber-600 dark:text-amber-400">
-                    <Sparkles className="h-4 w-4" />
+                <div className="rounded-xl border border-[#F59E0B]/25 bg-[#F59E0B]/10 p-3 space-y-2">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-[#FFE8C8]">
+                    <Sparkles className="h-4 w-4 text-[#F97316]" />
                     <span>Guest Mode (1 Monitor)</span>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -296,7 +304,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                   <Link
                     href="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 dark:bg-emerald-500 py-2 text-sm font-bold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 shadow-xs"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-foreground py-2 text-sm font-semibold text-background transition hover:opacity-90"
                   >
                     <span>Sign Up Free</span>
                     <ArrowRight className="h-4 w-4" />
@@ -305,24 +313,24 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
               )}
 
               {/* Status Badge inside Sidebar */}
-              <div className="flex items-center justify-between rounded-xl bg-muted/40 border border-border/60 p-3">
+              <div className="flex items-center justify-between rounded-xl bg-muted border border-border p-3">
                 <span className="text-sm text-muted-foreground font-medium">WebSocket Status</span>
                 <div className="flex items-center gap-1.5 text-sm font-semibold">
                   <span
                     className={`h-2 w-2 rounded-full ${
                       socketStatus === "connected"
-                        ? "bg-emerald-500 animate-ping"
+                        ? "bg-[#22C55E]"
                         : socketStatus === "connecting"
-                        ? "bg-amber-500 animate-pulse"
+                        ? "bg-[#F59E0B] animate-pulse"
                         : "bg-muted-foreground"
                     }`}
                   />
                   <span
                     className={
                       socketStatus === "connected"
-                        ? "text-emerald-600 dark:text-emerald-400"
+                        ? "text-emerald-700 dark:text-[#22C55E]"
                         : socketStatus === "connecting"
-                        ? "text-amber-600 dark:text-amber-400"
+                        ? "text-amber-700 dark:text-[#F59E0B]"
                         : "text-muted-foreground"
                     }
                   >
@@ -352,11 +360,11 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                         isActive
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20"
-                          : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                          ? "bg-[#F97316]/10 text-foreground font-semibold border border-[#F97316]/25"
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className={`h-4 w-4 ${isActive ? "text-[#F97316]" : ""}`} />
                       <span>{item.label}</span>
                     </Link>
                   );
@@ -366,12 +374,12 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
               {/* Quick Action Button */}
               {onOpenCreateModal && (
                 <div className="pt-2">
-                    <button
+                  <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       onOpenCreateModal();
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-neutral-950 shadow-sm hover:bg-emerald-400 transition active:scale-95"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-foreground py-2.5 text-sm font-semibold text-background hover:opacity-90 transition active:scale-95"
                   >
                     <Plus className="h-4 w-4" />
                     <span>Create New Monitor</span>
@@ -387,13 +395,13 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
                 <ThemeToggle />
               </div>
 
-              <div className="rounded-xl border border-border bg-muted/30 p-3 space-y-2">
+              <div className="rounded-xl border border-border bg-muted p-3 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F97316]/10 border border-[#F97316]/25 text-[#F97316]">
                     <UserIcon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-foreground truncate">
+                    <p className="text-sm font-semibold text-foreground truncate">
                       {user?.username}
                     </p>
                     <p className="text-xs text-muted-foreground truncate">
@@ -404,7 +412,7 @@ export function Navbar({ onOpenCreateModal }: NavbarProps) {
 
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 py-2 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/20 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#EF4444]/25 bg-[#EF4444]/10 py-2 text-sm font-semibold text-[#EF4444] hover:bg-[#EF4444]/15 transition"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>Sign Out</span>

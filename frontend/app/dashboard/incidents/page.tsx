@@ -61,7 +61,7 @@ export default function IncidentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
+    <div className="min-h-screen bg-saas-subtle text-foreground transition-colors duration-200">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6 sm:space-y-8 animate-in fade-in duration-300">
@@ -69,9 +69,9 @@ export default function IncidentsPage() {
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-500/10 border border-red-500/20 text-red-500">
-                <ShieldAlert className="h-5 w-5" />
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/25 text-[#EF4444]">
+                <ShieldAlert className="h-4.5 w-4.5" />
               </span>
               <span>Incidents Log</span>
             </h1>
@@ -85,27 +85,27 @@ export default function IncidentsPage() {
             <button
               onClick={() => void handleRefresh()}
               disabled={isFetching}
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50 shadow-sm"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition hover:bg-accent disabled:opacity-50"
               title="Refresh incidents"
             >
               <RefreshCw
                 className={`h-4 w-4 text-muted-foreground ${
-                  isFetching ? "animate-spin text-emerald-500" : ""
+                  isFetching ? "animate-spin text-[#F97316]" : ""
                 }`}
               />
               <span>{isFetching ? "Refreshing..." : "Refresh"}</span>
             </button>
 
             {/* Tab Switcher */}
-            <div className="flex items-center gap-1 rounded-lg border border-border bg-card/60 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-border bg-card p-1">
               <button
                 onClick={() => {
                   setActiveTab("ACTIVE");
                 }}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition ${
+                className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   activeTab === "ACTIVE"
-                    ? "bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-[#EF4444]/12 text-[#EF4444] border border-[#EF4444]/25"
+                    : "text-muted-foreground hover:text-foreground border border-transparent"
                 }`}
               >
                 <AlertTriangle className="h-4 w-4" />
@@ -115,10 +115,10 @@ export default function IncidentsPage() {
                 onClick={() => {
                   setActiveTab("RESOLVED");
                 }}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition ${
+                className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   activeTab === "RESOLVED"
-                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-[#22C55E]/12 text-emerald-700 dark:text-[#22C55E] border border-[#22C55E]/25"
+                    : "text-muted-foreground hover:text-foreground border border-transparent"
                 }`}
               >
                 <CheckCircle2 className="h-4 w-4" />
@@ -152,8 +152,8 @@ export default function IncidentsPage() {
           <div className="rounded-xl border border-border bg-card/60 p-12 text-center space-y-3 shadow-xs">
             {isCurrentActive ? (
               <>
-                <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500" />
-                <h3 className="text-lg font-semibold text-foreground">
+                <CheckCircle2 className="mx-auto h-10 w-10 text-[#22C55E]" />
+                <h3 className="text-lg font-medium text-foreground">
                   No Active Incidents
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-sm mx-auto">
@@ -179,27 +179,27 @@ export default function IncidentsPage() {
               return (
                 <div
                   key={incident.id}
-                  className={`rounded-xl border p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs transition-all hover:shadow-md ${
+                  className={`rounded-2xl border p-5 transition-colors ${
                     isOpen
-                      ? "border-red-500/40 bg-red-50/70 dark:bg-red-950/20"
-                      : "border-border/90 bg-card"
+                      ? "border-[#EF4444]/35 bg-[#EF4444]/5"
+                      : "border-border bg-card hover:border-[#F97316]/30"
                   }`}
                 >
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                          className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                             isOpen
-                              ? "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30"
-                              : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                              ? "bg-[#EF4444]/10 text-[#EF4444] border-[#EF4444]/25"
+                              : "bg-[#22C55E]/10 text-emerald-700 dark:text-[#22C55E] border-[#22C55E]/25"
                           }`}
                         >
                           <span
                             className={`h-2 w-2 rounded-full ${
                               isOpen
-                                ? "bg-red-500 animate-ping"
-                                : "bg-emerald-500"
+                                ? "bg-[#EF4444] animate-ping"
+                                : "bg-[#22C55E]"
                             }`}
                           />
                           {isOpen ? "ACTIVE INCIDENT" : "RESOLVED"}
@@ -229,7 +229,7 @@ export default function IncidentsPage() {
 
                     <Link
                       href={`/dashboard/monitors/${incident.monitorId}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition shrink-0"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F97316] hover:underline transition shrink-0"
                     >
                       <span>View Monitor</span>
                       <ArrowRight className="h-4 w-4" />

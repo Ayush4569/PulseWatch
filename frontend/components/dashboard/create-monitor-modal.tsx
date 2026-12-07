@@ -85,8 +85,8 @@ export function CreateMonitorModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border pb-4">
           <div>
@@ -139,7 +139,7 @@ export function CreateMonitorModal({
                 placeholder="e.g. facebook.com or https://api.yourdomain.com"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm text-foreground placeholder-muted-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition"
+                className="w-full rounded-xl border border-border bg-background py-2.5 pl-9 pr-3 text-sm text-foreground placeholder-muted-foreground focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20 transition"
               />
             </div>
           </div>
@@ -153,7 +153,7 @@ export function CreateMonitorModal({
               <select
                 value={interval}
                 onChange={(e) => setInterval(Number(e.target.value))}
-                className="w-full appearance-none rounded-lg border border-border bg-background py-2 pl-9 pr-9 text-sm text-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition cursor-pointer"
+                className="w-full appearance-none rounded-xl border border-border bg-background py-2.5 pl-9 pr-9 text-sm text-foreground focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20 transition cursor-pointer"
               >
                 <option value={30}>Every 30 seconds</option>
                 <option value={60}>Every 1 minute</option>
@@ -163,19 +163,19 @@ export function CreateMonitorModal({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted transition"
+              className="rounded-xl border border-border bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-accent transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 dark:bg-emerald-500 px-4 py-2 text-sm font-semibold text-white dark:text-neutral-950 transition hover:bg-emerald-500 dark:hover:bg-emerald-400 disabled:opacity-50 active:scale-95 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2 text-sm font-semibold text-background transition hover:opacity-90 disabled:opacity-50 active:scale-95"
             >
               {isSubmitting ? "Creating..." : "Start Monitoring"}
             </button>

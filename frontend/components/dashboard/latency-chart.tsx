@@ -35,12 +35,12 @@ export function LatencyChart({
   }
 
   return (
-    <div className="rounded-xl border border-border/90 bg-card p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-xs transition-colors duration-200">
-      <div className="flex items-center justify-between border-b border-border/80 pb-3 mb-4">
-        <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
+    <div className="rounded-2xl border border-border bg-card p-5 transition-colors duration-200">
+      <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
+        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">
           {title}
         </h3>
-        <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+        <span className="text-xs font-medium text-[#F97316]">
           {data.length} datapoints
         </span>
       </div>
@@ -53,8 +53,8 @@ export function LatencyChart({
           >
             <defs>
               <linearGradient id="latencyGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="#F97316" stopOpacity={0.28} />
+                <stop offset="95%" stopColor="#F97316" stopOpacity={0.0} />
               </linearGradient>
             </defs>
 
@@ -89,13 +89,13 @@ export function LatencyChart({
                 if (active && payload && payload.length) {
                   const item = payload[0].payload as LatencyDataPoint;
                   return (
-                    <div className="rounded-xl border border-border bg-popover/95 backdrop-blur-md p-3 shadow-xl text-sm text-popover-foreground transition-all">
+                    <div className="rounded-xl border border-border bg-popover p-3 shadow-xl text-sm text-popover-foreground">
                       <p className="text-muted-foreground text-xs">
                         {item.rawTime || item.checkedAt}
                       </p>
-                      <p className="mt-1.5 font-bold text-foreground">
+                      <p className="mt-1.5 font-semibold text-foreground">
                         Latency:{" "}
-                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <span className="text-[#F97316] font-mono">
                           {formatLatency(item.latencyMs)}
                         </span>
                       </p>
@@ -104,8 +104,8 @@ export function LatencyChart({
                         <span
                           className={`font-semibold ${
                             item.success
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : "text-rose-600 dark:text-rose-400"
+                              ? "text-[#22C55E]"
+                              : "text-[#EF4444]"
                           }`}
                         >
                           {item.success ? "Success (200)" : "Failed"}
@@ -121,18 +121,18 @@ export function LatencyChart({
             <Area
               type="monotone"
               dataKey="latencyMs"
-              stroke="#10b981"
+              stroke="#F97316"
               strokeWidth={2}
               fillOpacity={1}
               fill="url(#latencyGradient)"
               dot={
                 data.length === 1
-                  ? { r: 4, fill: "#10b981", strokeWidth: 0 }
+                  ? { r: 4, fill: "#F97316", strokeWidth: 0 }
                   : false
               }
               activeDot={{
                 r: 5,
-                fill: "#10b981",
+                fill: "#F97316",
                 stroke: "var(--card)",
                 strokeWidth: 2,
               }}

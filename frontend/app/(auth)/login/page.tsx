@@ -66,14 +66,13 @@ function LoginForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-background px-4 py-12 text-foreground transition-colors duration-200 overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 opacity-20 dark:opacity-15 blur-[100px] bg-linear-to-tr from-emerald-400 via-teal-300 to-cyan-300" />
+    <main className="relative flex min-h-screen items-center justify-center bg-saas px-4 py-12 text-foreground transition-colors duration-200 overflow-hidden">
       {/* Top right theme toggle */}
       <div className="absolute right-6 top-6">
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-md space-y-6 rounded-2xl border border-border/90 bg-card p-6 sm:p-8 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.1)] dark:shadow-xl animate-in fade-in duration-300">
+      <div className="w-full max-w-md space-y-6 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs dark:shadow-none animate-in fade-in duration-300">
         <div>
           <Link
             href="/"
@@ -87,17 +86,17 @@ function LoginForm() {
         <header className="text-center">
           <Link
             href="/"
-            className="mb-2 inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground"
+            className="mb-2 inline-flex items-center gap-2 text-xl font-semibold tracking-tight text-foreground"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10">
-              <Activity className="h-6 w-6 text-emerald-500" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#F97316]/25 bg-[#F97316]/12">
+              <Activity className="h-5 w-5 text-[#F97316]" />
             </span>
             <span>
-              Pulse<span className="text-emerald-500">Watch</span>
+              Pulse<span className="text-[#F97316]">Watch</span>
             </span>
           </Link>
 
-          <h1 className="mt-3 text-2xl font-bold text-foreground">Welcome back</h1>
+          <h1 className="mt-3 text-2xl font-medium tracking-tight text-foreground">Welcome back</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Sign in to monitor your services in real time
           </p>
@@ -123,7 +122,7 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full rounded-lg border border-border bg-background py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-60 shadow-xs placeholder:text-muted-foreground"
+                className="w-full rounded-xl border border-border bg-background py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/20 disabled:opacity-60 placeholder:text-muted-foreground"
               />
             </div>
           </div>
@@ -147,7 +146,7 @@ function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full rounded-lg border border-border bg-background py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-60 shadow-xs placeholder:text-muted-foreground"
+                className="w-full rounded-xl border border-border bg-background py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/20 disabled:opacity-60 placeholder:text-muted-foreground"
               />
             </div>
           </div>
@@ -155,7 +154,7 @@ function LoginForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 py-2.5 text-sm font-bold text-neutral-950 shadow-md shadow-emerald-500/10 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 active:scale-98"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-foreground py-2.5 text-sm font-semibold text-background transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 active:scale-98"
           >
             {isSubmitting ? (
               <>
@@ -176,7 +175,7 @@ function LoginForm() {
             type="button"
             onClick={handleExploreAsGuest}
             disabled={isGuestStarting}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F97316] hover:underline"
           >
             <Sparkles className="h-4 w-4" />
             <span>
@@ -191,7 +190,7 @@ function LoginForm() {
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+            className="font-semibold text-[#F97316] hover:underline"
           >
             Create account
           </Link>

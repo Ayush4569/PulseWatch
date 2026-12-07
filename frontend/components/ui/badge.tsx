@@ -12,11 +12,11 @@ const badgeVariants = cva(
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
-          "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400",
+          "border-[#EF4444]/25 bg-[#EF4444]/10 text-red-600 dark:text-[#EF4444]",
         success:
-          "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+          "border-[#22C55E]/25 bg-[#22C55E]/10 text-emerald-700 dark:text-[#22C55E]",
         warning:
-          "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+          "border-[#F59E0B]/25 bg-[#F59E0B]/10 text-amber-700 dark:text-[#F59E0B]",
         outline: "text-foreground border-border",
       },
     },

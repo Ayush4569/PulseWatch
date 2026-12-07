@@ -222,6 +222,7 @@ const updateMontiorService = async (
         }
         const newUrl = url ?? monitor.rows[0].url;
         const newInterval = interval ?? monitor.rows[0].interval_seconds;
+        const isUrlChanged = newUrl !== monitor.rows[0].url;
         const isIntervalChanged = newInterval != monitor.rows[0].interval_seconds;
 
         const result = await client.query(
@@ -247,7 +248,13 @@ const updateMontiorService = async (
 
         const updatedMonitor = result.rows[0];
 
-        if (isIntervalChanged && updatedMonitor.isActive) {
+        if (isUrlChanged) {
+            // Clear historical checks and incidents tied to the previous URL
+            await client.query(`DELETE FROM monitor_checks WHERE monitor_id = $1`, [monitorId]);
+            await client.query(`DELETE FROM incidents WHERE monitor_id = $1`, [monitorId]);
+        }
+
+        if ((isIntervalChanged || isUrlChanged) && updatedMonitor.isActive) {
             await removeMonitorScheduler(monitorId);
             await registerMonitorScheduler(monitorId, updatedMonitor.interval);
         }
